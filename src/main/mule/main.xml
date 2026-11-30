@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="3966a3f9-e5b9-49b0-bf06-e856fd646caf" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="mainFlow" doc:id="bd611854-62cc-44f2-92cb-0fd7160cb40b" >
+		<http:listener doc:name="Listener" doc:id="aa2b8df5-000d-4055-9e64-ebe8960a5ce9" config-ref="HTTP_Listener_config" path="/main"/>
+		<logger level="INFO" doc:name="Logger" doc:id="7845e0c6-d9d1-41b7-9553-5928b6fb4ffd" message="started flow "/>
+	</flow>
+</mule>
